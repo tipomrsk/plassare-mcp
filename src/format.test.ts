@@ -31,3 +31,26 @@ test("caso vazio é explícito", () => {
   const txt = formatResult({ ...result, offers: [] });
   assert.ok(txt.includes("Nenhum voo encontrado"));
 });
+
+test("mostra preço por pessoa quando há mais de 1 passageiro", () => {
+  const multi: FlightSearchResult = {
+    ...result,
+    query: {
+      ...result.query,
+      origin: "POA", destination: "SDU", returnDate: "2026-08-02", tripType: "round-trip",
+      passengers: { adults: 3, children: 0, infantsInSeat: 0, infantsOnLap: 0 },
+    },
+    offers: [{ ...result.offers[0]!, price: { amount: 2769, currency: "BRL", text: "R$2,769" } }],
+  };
+  const txt = formatResult(multi);
+  assert.ok(txt.includes("3 passageiros"), "cabeçalho deve indicar a contagem");
+  assert.ok(txt.includes("R$2,769"), "deve manter o total do Google");
+  assert.ok(txt.includes("923/pessoa"), "2769 / 3 = 923 por pessoa");
+  assert.ok(txt.includes("total"), "deve rotular o valor cheio como total");
+});
+
+test("não mostra por-pessoa com 1 passageiro", () => {
+  const txt = formatResult(result);
+  assert.ok(!txt.includes("/pessoa"), "sem rateio quando é 1 passageiro");
+  assert.ok(txt.includes("1 passageiro"));
+});
