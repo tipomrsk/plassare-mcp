@@ -29,6 +29,10 @@ test("returnDate não pode ser antes da ida", () => {
   );
 });
 
+test("one-way não aceita returnDate", () => {
+  assert.match(validateCrossFields({ ...base, returnDate: "2026-06-22" })!, /one-way/);
+});
+
 test("entrada válida retorna null", () => {
   assert.equal(validateCrossFields(base), null);
 });
