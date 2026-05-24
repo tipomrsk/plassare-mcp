@@ -20,3 +20,13 @@ test("lê env e valida provider", () => {
 test("provider inválido lança", () => {
   assert.throws(() => loadConfig({ FLIGHTS_PROVIDER: "sabre" }), /inválido/);
 });
+
+test("FLIGHTS_LANG do env sobrescreve o default", () => {
+  assert.equal(loadConfig({ FLIGHTS_LANG: "pt-BR" }).lang, "pt-BR");
+});
+
+test("FLIGHTS_TIMEOUT_MS inválido cai no fallback 15000", () => {
+  assert.equal(loadConfig({ FLIGHTS_TIMEOUT_MS: "abc" }).timeoutMs, 15000);
+  assert.equal(loadConfig({ FLIGHTS_TIMEOUT_MS: "-5" }).timeoutMs, 15000);
+  assert.equal(loadConfig({ FLIGHTS_TIMEOUT_MS: "0" }).timeoutMs, 15000);
+});
