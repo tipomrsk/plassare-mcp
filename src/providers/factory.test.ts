@@ -10,6 +10,7 @@ test("cria MockFlightProvider", () => {
   assert.equal(p.id, "mock");
 });
 
-test("google-scraper ainda não implementado lança claro", () => {
-  assert.throws(() => createProvider({ ...base, provider: "google-scraper" }), /não implementado/);
+test("cria GoogleScraperProvider", () => {
+  const p = createProvider({ ...base, provider: "google-scraper" });
+  assert.equal(p.id, "google-scraper");
 });
